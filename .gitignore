@@ -1,0 +1,8 @@
+.esphome/
+.platformio/
+.pioenvs/
+.piolibdeps/
+secrets.yaml
+result
+secrets.yaml.old
+/result
