@@ -1,17 +1,31 @@
-# ESP32-C3 Super Mini – SHT41 + 0.91" OLED (ESPHome)
+# ESP32-C3 Super Mini – SHT41 + LED-Strip (ESPHome)
 
-Temperatur/Luftfeuchte per SHT41, Anzeige auf einem 0.91" SSD1306-OLED (128x32),
-Anbindung an Home Assistant über die ESPHome-API, Weboberfläche auf dem Gerät.
+Temperatur/Luftfeuchte per SHT41 und ein einfarbiger LED-Strip (3× AA, ~4,5 V),
+gedimmt über ein HW-532-Modul (PC817 + D4184). Anbindung an Home Assistant über die ESPHome-API,
+Weboberfläche auf dem Gerät.
 
 ## Hardware
 
-| Teil          | Adresse | Pin am ESP32-C3 Super Mini |
-|---------------|---------|----------------------------|
-| SDA (beide)   |         | GPIO8                      |
-| SCL (beide)   |         | GPIO9                      |
-| VCC / GND     |         | 3V3 / GND                  |
-| SHT41         | 0x44    |                            |
-| OLED SSD1306  | 0x3C    |                            |
+| Teil              | Pin am ESP32-C3 Super Mini |
+|-------------------|----------------------------|
+| SHT41 SDA         | GPIO8 (I²C-Adresse 0x44)   |
+| SHT41 SCL         | GPIO9                      |
+| SHT41 VCC / GND   | 3V3 / GND                  |
+| HW-532 PWM        | GPIO4                      |
+| HW-532 GND        | GND                        |
+| MP1584 OUT+ / −   | 5V / GND                   |
+
+Netzteil → MP1584 → ESP (5V-Pin) und Strip+. Strip− an LOAD− des HW-532
+(der D4184 schaltet die Masse, nicht das Plus).
+
+## LED-Steuerung
+
+- **LED Strip** (Licht): an/aus und Helligkeit, Übergang standardmäßig 1 s.
+- **Effekte** (Dropdown am Licht): *Blinken* (0,5 s), *Blinken schnell*
+  (0,15 s), *Pulsieren* (weiches Auf- und Abblenden in Schleife, Dauer
+  eines Zyklus über **Puls-Dauer** einstellbar, 0,5–20 s, Standard 4 s).
+- **Einblenden** / **Ausblenden** (Buttons): langsam von 1 % auf 100 % bzw.
+  bis aus. Die Dauer stellt **Fade-Dauer** ein (1–60 s, Standard 5 s).
 
 ## Umgebung (Nix)
 
@@ -56,4 +70,4 @@ Weboberfläche: http://esp-sensor.local
 
 - Der Super Mini hat eine schwache Antenne. Unter etwa −80 dBm kann die
   Verbindung instabil werden.
-- Messwerte werden alle 30 s gelesen, das Display wird alle 2 s neu gezeichnet.
+- Messwerte werden alle 30 s gelesen.

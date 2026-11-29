@@ -1,5 +1,5 @@
 {
-  description = "ESP32-C3 Super Mini – ESPHome (SHT41 + SSD1306 0.91\" OLED)";
+  description = "ESP32-C3 Super Mini – ESPHome (SHT41 + LED-Strip)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
