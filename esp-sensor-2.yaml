@@ -1,0 +1,6 @@
+substitutions:
+  name: esp-sensor-2
+  friendly_name: ESP Sensor 2
+
+packages:
+  common: !include common.yaml

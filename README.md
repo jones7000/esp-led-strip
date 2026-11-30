@@ -46,6 +46,20 @@ nix run .                         # interaktive Shell in der Umgebung
 python3 -c 'import os,base64;print(base64.b64encode(os.urandom(32)).decode())'
 ```
 
+## Geräte
+
+Die Konfiguration steckt in `common.yaml`. Jedes Gerät hat eine eigene kleine
+Datei, die nur Name und Anzeigenamen setzt:
+
+| Datei               | Hostname             |
+|---------------------|----------------------|
+| `esp-sensor.yaml`   | `esp-sensor.local`   |
+| `esp-sensor-2.yaml` | `esp-sensor-2.local` |
+
+Für ein weiteres Gerät `esp-sensor-2.yaml` kopieren und `name` und
+`friendly_name` ändern. Der Name muss eindeutig sein, sonst stören sich die
+Geräte gegenseitig (mDNS, Home Assistant).
+
 ## Flashen
 
 ```sh
@@ -53,6 +67,9 @@ nix run . -- esphome run esp-sensor.yaml --device /dev/ttyACM0   # erstes Mal pe
 nix run . -- esphome run esp-sensor.yaml                         # danach per WLAN (OTA)
 nix run . -- esphome logs esp-sensor.yaml                        # Logs
 ```
+
+Für Gerät 2 dasselbe mit `esp-sensor-2.yaml`. Nach einer Änderung an
+`common.yaml` jedes Gerät einzeln per OTA flashen.
 
 Wird der ESP nicht als `/dev/ttyACM0` erkannt (`dmesg`: `error -71`), liegt es
 meist am Kabel. Notfalls BOOT-Taste gedrückt halten, während du ihn einsteckst.
@@ -64,7 +81,7 @@ Das Gerät wird automatisch entdeckt (Einstellungen → Geräte & Dienste). Dort
 musst du in HA „Neu konfigurieren“ und den neuen Schlüssel eingeben, sonst schlägt
 der Handshake fehl (`HANDSHAKESTATE_READ_FAILED` im Log).
 
-Weboberfläche: http://esp-sensor.local
+Weboberfläche: http://esp-sensor.local bzw. http://esp-sensor-2.local
 
 ## Hinweise
 
