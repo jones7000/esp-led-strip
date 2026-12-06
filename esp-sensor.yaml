@@ -1,6 +1,6 @@
 substitutions:
   name: esp-sensor
-  friendly_name: ESP Sensor
+  friendly_name: ESP Kueche
 
 packages:
   common: !include common.yaml

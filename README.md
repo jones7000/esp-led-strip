@@ -63,9 +63,9 @@ Geräte gegenseitig (mDNS, Home Assistant).
 ## Flashen
 
 ```sh
-nix run . -- esphome run esp-sensor.yaml --device /dev/ttyACM0   # erstes Mal per USB
-nix run . -- esphome run esp-sensor.yaml                         # danach per WLAN (OTA)
-nix run . -- esphome logs esp-sensor.yaml                        # Logs
+nix run . -- esphome run esp-sensor.yaml --device /dev/ttyACM0 # erstes Mal per USB
+nix run . -- esphome run esp-sensor.yaml --device 10.0.0.123   # danach per WLAN (OTA)
+nix run . -- esphome logs esp-sensor.yaml                      # Logs
 ```
 
 Für Gerät 2 dasselbe mit `esp-sensor-2.yaml`. Nach einer Änderung an

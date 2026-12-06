@@ -2,6 +2,11 @@
 # Datei (esp-sensor.yaml, esp-sensor-2.yaml, …), die nur name/friendly_name
 # setzt und diese Datei einbindet.
 
+# Standardwerte; können in der Gerätedatei unter substitutions überschrieben
+# werden.
+substitutions:
+  pwm_frequency: 1000Hz
+
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
@@ -64,7 +69,7 @@ output:
   - platform: ledc
     id: led_pwm
     pin: GPIO4
-    frequency: 1000Hz
+    frequency: ${pwm_frequency}
     min_power: 0.6%
     zero_means_zero: true
 

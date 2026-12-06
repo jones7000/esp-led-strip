@@ -1,6 +1,7 @@
 substitutions:
   name: esp-sensor-2
-  friendly_name: ESP Sensor 2
+  friendly_name: ESP Wohnzimmer
+  pwm_frequency: 2000Hz
 
 packages:
   common: !include common.yaml
