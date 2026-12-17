@@ -6,13 +6,13 @@ and ships a small web UI on the device.
 
 ## Features
 
-- 🌡️ Temperature & humidity (SHT41, every 30 s)
-- 💡 Dimmable LED strip via PWM (HW-532 / D4184 MOSFET module)
-- ✨ Effects: blink, fast blink, pulse (adjustable cycle duration)
-- 🌅 Fade-in / fade-out buttons with adjustable duration
-- 🏠 Home Assistant auto-discovery, encrypted API, OTA updates
-- 🌐 Password-protected web UI
-- ❄️ Nix flake with an FHS environment for ESPHome/PlatformIO on NixOS
+- Temperature & humidity (SHT41, every 30 s)
+- Dimmable LED strip via PWM (HW-532 / D4184 MOSFET module)
+- Effects: blink, fast blink, pulse (adjustable cycle duration)
+- Fade-in / fade-out buttons with adjustable duration
+- Home Assistant auto-discovery, encrypted API, OTA updates
+- Password-protected web UI
+- Nix flake with an FHS environment for ESPHome/PlatformIO on NixOS
 
 ## Hardware
 
